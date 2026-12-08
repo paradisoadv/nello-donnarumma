@@ -157,6 +157,19 @@ footer a{margin-left:16px;text-decoration:none}
 .storico .fonte{color:var(--muted)}
 .storico .fonte a{color:var(--navy)}
 @media(max-width:900px){.big{grid-template-columns:1fr}.chart{gap:3px;height:240px}.yc .v{font-size:.55rem}.yc .y{font-size:.55rem;writing-mode:vertical-rl;transform:rotate(180deg);height:34px;line-height:normal;text-align:right}}
+/* testimonianze */
+.voci{padding:100px 0;background:var(--soft)}
+.voci .top{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;margin-bottom:12px}
+.voci .sub{font-weight:300;margin-bottom:36px}
+.tg{columns:3 280px;column-gap:20px}
+.tq{break-inside:avoid;background:#fff;margin:0 0 20px;padding:26px 24px 22px;border-top:3px solid var(--red);box-shadow:0 2px 14px rgba(0,0,0,.05)}
+.tq blockquote{font-weight:400;font-size:1rem;line-height:1.55;color:var(--text);position:relative;padding-top:26px}
+.tq blockquote::before{content:"\201C";position:absolute;top:-14px;left:-2px;font-size:3.4rem;line-height:1;color:var(--navy);font-weight:600}
+.tq figcaption{display:flex;align-items:center;gap:12px;margin-top:18px;padding-top:14px;border-top:1px solid var(--line)}
+.tq .av{width:40px;height:40px;border-radius:50%;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center;font-size:.78rem;font-weight:600;flex:none}
+.tq b{display:block;color:var(--navy);font-size:.9rem}
+.tq small{display:block;font-size:.78rem;color:var(--muted);font-weight:300}
+.voci .note{font-size:.78rem;color:var(--muted);font-weight:300;margin-top:10px}
 /* barra fissa */
 .bar{position:fixed;bottom:0;left:0;right:0;background:#fff;box-shadow:0 -4px 18px rgba(0,0,0,.08);z-index:50}
 .bar .wrap{display:flex;align-items:center;justify-content:space-between;gap:14px;height:64px}
@@ -281,6 +294,12 @@ footer a{margin-left:16px;text-decoration:none}
   <div class="img"></div>
 </section>
 
+<section class="voci" id="voci"><div class="wrap">
+  <div class="top"><h2>Cosa dicono i cittadini</h2><a class="ul" href="https://www.facebook.com/DonnarummaNello" target="_blank" rel="noopener">Leggi su Facebook</a></div>
+  <p class="sub">Alcuni dei commenti lasciati dai cittadini sotto i post del Sindaco.</p>
+  <div class="tg"><figure class="tq"><blockquote>Signor Sindaco le faccio davvero i complimenti per il progetto di questo palazzetto sportivo. La sua frase “nn si vive solo di calcio” racchiude una grande verità e dimostra attenzione per tutti i giovani del nostro paese dando spazio a nuove discipline… sempre più orgogliosi del nostro Sindaco.</blockquote><figcaption><span class="av">A. F.</span><span><b>A. F.</b><small>su Palazzetto dello Sport di Via Macello</small></span></figcaption></figure><figure class="tq"><blockquote>Complimenti al sindaco e all&#x27;amministrazione Palmese… A Palma hanno il carnevale, ma l&#x27;amore per la città e lo sport, non gli ha fatto trascurare di erigere uno stadio VERO… !!!</blockquote><figcaption><span class="av">T. S.</span><span><b>T. S.</b><small>su Stadio comunale</small></span></figcaption></figure><figure class="tq"><blockquote>Complimenti da ogni paese ci vorrebbe un sindaco come lei hai fatto una bella città di palma Campania Complimenti avanti così</blockquote><figcaption><span class="av">G. G.</span><span><b>G. G.</b><small>su Stadio comunale</small></span></figcaption></figure><figure class="tq"><blockquote>…si vede agli occhi che Palma Campania è RISORTA proprio con te Sindaco e con le tue due Amministrazioni…</blockquote><figcaption><span class="av">C. H.</span><span><b>C. H.</b><small>su Carnevale</small></span></figcaption></figure><figure class="tq"><blockquote>…complimenti per l&#x27;identità e l&#x27;amore che ci mette…</blockquote><figcaption><span class="av">S. G.</span><span><b>S. G.</b><small>su Palazzetto dello Sport di Via Macello</small></span></figcaption></figure><figure class="tq"><blockquote>un Sindaco Nello Donnarumma capace, che ama la sua città è garanzia di Successo e Risultati. Complimenti</blockquote><figcaption><span class="av">C. M.</span><span><b>C. M.</b><small>su Maneggio a Tribucchi</small></span></figcaption></figure><figure class="tq"><blockquote>Vorrei che fosse sempre dicembre ma quanto è bella la mia città</blockquote><figcaption><span class="av">E. F.</span><span><b>E. F.</b><small>su Palazzo Aragonese illuminato</small></span></figcaption></figure><figure class="tq"><blockquote>decisamente più bella e coinvolgente in piazza!</blockquote><figcaption><span class="av">R. F.</span><span><b>R. F.</b><small>su Canzone d&#x27;Occasione in piazza</small></span></figcaption></figure></div>
+  <p class="note">Commenti pubblici dalla pagina Facebook di Nello Donnarumma, riportati testualmente. Per tutelare la privacy degli autori sono indicate solo le iniziali.</p>
+</div></section>
 <section class="contatti" id="contatti"><div class="wrap">
   <div>
     <h2>Restiamo in contatto</h2>
