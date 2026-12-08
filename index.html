@@ -206,6 +206,9 @@ footer a{margin-left:16px;text-decoration:none}
 .tile .fg{font-size:1.25rem;font-weight:600;color:var(--red);letter-spacing:-.02em;line-height:1}
 .tile .dd{font-size:.84rem;font-weight:300;line-height:1.45;display:none;border-top:1px solid var(--line);padding-top:8px}
 .tile.open .dd{display:block}
+.tile .tp{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;margin-bottom:10px;background:#eef1f5}
+.tile.open{grid-column:span 2}
+@media(max-width:340px){.tile.open{grid-column:auto}}
 .tile .more{font-size:.7rem;color:var(--muted);margin-top:auto}
 .tile.open .more{display:none}
 .tile.ph{background:#fff5d1}
@@ -376,49 +379,49 @@ const CAT=[
 {id:"scuola",ico:"SC",t:"Scuola",d:"Edifici scolastici adeguati, nuovi servizi per le famiglie e attività per gli alunni degli istituti comprensivi De Curtis e Russo.",items:[
  {t:"Ristrutturazione del Palazzo Scolastico IC De Curtis",d:"Ristrutturato il Palazzo Scolastico dell'Istituto Comprensivo De Curtis, per un investimento di 5 milioni di euro.",f:"5 mln €",s:"ok",st:"Realizzato"},
  {t:"Scuola Vincenzo Russo messa in sicurezza",d:"Adeguamento sismico ed energetico del plesso di via Macello, per infanzia e primaria.",f:"1,6 mln €",s:"ok",st:"Realizzato"},
- {t:"Nuovo asilo nido comunale",d:"Una struttura di circa 400 m² in via Querce, avviata con un contributo di 700 mila euro.",f:"700 mila €",s:"ok",st:"Realizzato",y:"2024"},
- {t:"Nuova mensa scolastica in via Ugo Di Fazio",d:"La nuova struttura renderà il servizio mensa delle scuole più efficiente e meno costoso.",s:"p",st:"Quasi completata"},
+ {t:"Nuovo asilo nido comunale",p:"nido",d:"Una struttura di circa 400 m² in via Querce, avviata con un contributo di 700 mila euro.",f:"700 mila €",s:"ok",st:"Realizzato",y:"2024"},
+ {t:"Nuova mensa scolastica in via Ugo Di Fazio",p:"mensa",d:"La nuova struttura renderà il servizio mensa delle scuole più efficiente e meno costoso.",s:"p",st:"Quasi completata"},
  {t:"Palazzetto dello Sport di Via Macello",d:"In via Macello, a disposizione della città e degli alunni.",s:"p",st:"Lavori partiti"},
  {t:"Buoni libro in tempi brevi",d:"Graduatoria pubblicata in tempi brevi. I libri si ritirano nelle cartolibrerie accreditate con il solo codice fiscale dell'alunno.",s:"ok",st:"Ogni anno"},
- {t:"Acquaponica a scuola",d:"Workshop per gli alunni dell'IC De Curtis e dell'IC Russo e kit di coltivazione donati alle scuole, con il Centro di Educazione Ambientale del Comune.",s:"ok",st:"Realizzato"}
+ {t:"Acquaponica a scuola",p:"acquaponica",d:"Workshop per gli alunni dell'IC De Curtis e dell'IC Russo e kit di coltivazione donati alle scuole, con il Centro di Educazione Ambientale del Comune.",s:"ok",st:"Realizzato"}
 ]},
 {id:"lavori",ico:"LP",t:"Lavori pubblici",d:"Interventi su strade, borghi, parcheggi e rete fognaria, insieme alle nuove strutture per la città.",items:[
- {t:"Riqualificazione dello stadio comunale",d:"Lavori di riqualificazione dello stadio di via Querce, divisi in tre lotti, per riportare la Palmese a giocare in casa. Un investimento complessivo di 15 milioni di euro.",f:"15 mln €",s:"p",st:"Cantiere"},
+ {t:"Riqualificazione dello stadio comunale",p:"stadio",d:"Lavori di riqualificazione dello stadio di via Querce, divisi in tre lotti, per riportare la Palmese a giocare in casa. Un investimento complessivo di 15 milioni di euro.",f:"15 mln €",s:"p",st:"Cantiere"},
  {t:"Ristrutturazione del Palazzo Scolastico IC De Curtis",d:"Ristrutturato il Palazzo Scolastico dell'Istituto Comprensivo De Curtis, per un investimento di 5 milioni di euro.",f:"5 mln €",s:"ok",st:"Realizzato"},
- {t:"Il borgo di Castello ripavimentato",d:"Nuova pavimentazione del borgo, con la rimozione dei pali Enel in cemento e l'interramento dei pozzetti di acqua e corrente.",s:"p",st:"In corso"},
- {t:"Arena all'aperto a Castello",d:"400 posti a sedere per spettacoli e cultura nel borgo.",f:"400 posti",s:"p",st:"Lavori partiti"},
- {t:"Allargamento via Traversa Cimitero – via Trieste",d:"Più sicurezza in un punto nevralgico, soprattutto per i mezzi pesanti.",s:"ok",st:"Realizzato"},
- {t:"Rischio idrogeologico in via Sediari",d:"Interventi per alleggerire la rete fognaria durante le forti piogge.",s:"p",st:"In corso"},
- {t:"Strade riasfaltate",d:"Risorse ottenute per l'asfaltatura di numerose strade cittadine.",f:"1,3 mln €",s:"ok",st:"Finanziato"},
- {t:"Parcheggio di via Macello",d:"Ottenuto il finanziamento: l'intero parcheggio sarà riqualificato.",s:"p",st:"Finanziato"},
- {t:"Maneggio a Tribucchi e sentiero della Poiana",d:"Nuovo maneggio in montagna e riqualificazione del panorama lungo il sentiero della Poiana.",s:"p",st:"Lavori partiti"},
+ {t:"Il borgo di Castello ripavimentato",p:"castello",d:"Nuova pavimentazione del borgo, con la rimozione dei pali Enel in cemento e l'interramento dei pozzetti di acqua e corrente.",s:"p",st:"In corso"},
+ {t:"Arena all'aperto a Castello",p:"arena",d:"400 posti a sedere per spettacoli e cultura nel borgo.",f:"400 posti",s:"p",st:"Lavori partiti"},
+ {t:"Allargamento via Traversa Cimitero – via Trieste",p:"traversa",d:"Più sicurezza in un punto nevralgico, soprattutto per i mezzi pesanti.",s:"ok",st:"Realizzato"},
+ {t:"Rischio idrogeologico in via Sediari",p:"sediari",d:"Interventi per alleggerire la rete fognaria durante le forti piogge.",s:"p",st:"In corso"},
+ {t:"Strade riasfaltate",p:"strade",d:"Risorse ottenute per l'asfaltatura di numerose strade cittadine.",f:"1,3 mln €",s:"ok",st:"Finanziato"},
+ {t:"Parcheggio di via Macello",p:"parcheggio",d:"Ottenuto il finanziamento: l'intero parcheggio sarà riqualificato.",s:"p",st:"Finanziato"},
+ {t:"Maneggio a Tribucchi e sentiero della Poiana",p:"maneggio",d:"Nuovo maneggio in montagna e riqualificazione del panorama lungo il sentiero della Poiana.",s:"p",st:"Lavori partiti"},
  {t:"Parco delle Nuvole",d:"Parco urbano di circa 8.000 m² in località Gorga, con giochi inclusivi. Il nome lo hanno scelto i cittadini.",f:"8.000 m²",s:"ok",st:"Realizzato",y:"2021"},
- {t:"Ristrutturare conviene",d:"Azzerati per due anni costi di costruzione e oneri di concessione per chi ristruttura casa.",f:"0 € di oneri",s:"ok",st:"Approvato",y:"2025"},
+ {t:"Ristrutturare conviene",p:"ristrutturare",d:"Azzerati per due anni costi di costruzione e oneri di concessione per chi ristruttura casa.",f:"0 € di oneri",s:"ok",st:"Approvato",y:"2025"},
  {t:"Un teatro da 600 posti",d:"Lo storico Palazzo dei Pretini diventerà il nuovo teatro comunale.",s:"p",st:"Progetto",y:"2026"},
- {t:"Manutenzione programmata",d:"Squadre di operai presenti ogni giorno, in modo costante e programmato, per la cura della città.",s:"ok",st:"Attivo"}
+ {t:"Manutenzione programmata",p:"manutenzione",d:"Squadre di operai presenti ogni giorno, in modo costante e programmato, per la cura della città.",s:"ok",st:"Attivo"}
 ]},
 {id:"sport",ico:"SP",t:"Sport",d:"Nuovi impianti e riqualificazione di quelli esistenti, per il calcio e per tutte le altre discipline.",items:[
  {t:"Palazzetto dello Sport di Via Macello",d:"Unico comune vesuviano finanziato dal bando nazionale \"Sport e Periferie\". Casa del calcio a 5 e palestra scolastica.",f:"700 mila €",s:"p",st:"Lavori partiti"},
- {t:"Lo stadio, la casa della Palmese",d:"Riqualificazione dello stadio di via Querce, divisa in tre lotti, per un investimento di 15 milioni di euro.",f:"15 mln €",s:"p",st:"Cantiere"},
+ {t:"Lo stadio, la casa della Palmese",p:"stadiopalmese",d:"Riqualificazione dello stadio di via Querce, divisa in tre lotti, per un investimento di 15 milioni di euro.",f:"15 mln €",s:"p",st:"Cantiere"},
  {t:"L'Arsenal si allena a Palma",d:"La squadra inglese ha scelto la tensostruttura di via Vecchia San Gennaro, con parquet e climatizzazione, per l'allenamento prima della partita di Champions League con il Napoli.",s:"ok",st:"Fatto"}
 ]},
 {id:"sociale",ico:"SS",t:"Servizi sociali",d:"Servizi per famiglie, bambini e anziani gestiti dall'ufficio servizi sociali del Comune.",items:[
- {t:"Cure termali in convenzione",d:"Ogni anno cicli di cure alle Terme di Telese con il Servizio sanitario nazionale, organizzati dall'ufficio servizi sociali.",s:"ok",st:"Ogni anno"},
- {t:"Campus estivo inclusivo",d:"Ogni estate il campus per bambini e ragazzi, aperto a tutti, con le associazioni del territorio.",s:"ok",st:"Ogni anno"},
- {t:"Asilo nido comunale",d:"Nuovo servizio comunale per i bambini da 0 a 3 anni.",s:"ok",st:"Attivo"},
+ {t:"Cure termali in convenzione",p:"terme",d:"Ogni anno cicli di cure alle Terme di Telese con il Servizio sanitario nazionale, organizzati dall'ufficio servizi sociali.",s:"ok",st:"Ogni anno"},
+ {t:"Campus estivo inclusivo",p:"campus",d:"Ogni estate il campus per bambini e ragazzi, aperto a tutti, con le associazioni del territorio.",s:"ok",st:"Ogni anno"},
+ {t:"Asilo nido comunale",p:"asilo2",d:"Nuovo servizio comunale per i bambini da 0 a 3 anni.",s:"ok",st:"Attivo"},
  {t:"Buoni libro più veloci",d:"Graduatoria e ritiro dei libri in tempi brevi per le famiglie degli studenti.",s:"ok",st:"Ogni anno"},
- {t:"Estate a Palma e Villaggio delle Zucche",d:"Ogni anno eventi a Castello, al Parco delle Nuvole e in piazza per famiglie e ragazzi.",s:"ok",st:"Ogni anno"},
+ {t:"Estate a Palma e Villaggio delle Zucche",p:"estate",d:"Ogni anno eventi a Castello, al Parco delle Nuvole e in piazza per famiglie e ragazzi.",s:"ok",st:"Ogni anno"},
  {t:"[Altri servizi sociali]",d:"Da completare con l'ufficio servizi sociali (anziani, disabilità, contributi).",s:"p",st:"Da inserire",ph:1}
 ]},
 {id:"differenziata",ico:"RD",t:"Raccolta differenziata",d:"Risultati della raccolta differenziata, riduzione della TARI e controlli contro l'abbandono dei rifiuti.",items:[
- {t:"Oltre l'80% di differenziata",d:"Dal 59,9% di giugno 2020 a oltre l'80% in diversi mesi, grazie alla collaborazione dei cittadini.",f:"+20 punti in 6 mesi",s:"ok",st:"Realizzato",y:"2020"},
+ {t:"Oltre l'80% di differenziata",p:"differenziata",d:"Dal 59,9% di giugno 2020 a oltre l'80% in diversi mesi, grazie alla collaborazione dei cittadini.",f:"+20 punti in 6 mesi",s:"ok",st:"Realizzato",y:"2020"},
  {t:"TARI giù del 35% circa",d:"Più differenziata significa meno costi: la tassa sui rifiuti è scesa di circa un terzo.",f:"–35%",s:"ok",st:"Realizzato",y:"2022"}
 ]},
 {id:"ambiente",ico:"AM",t:"Ambiente",d:"Alberi piantati, boschi restituiti ai cittadini, controlli contro chi inquina e educazione ambientale nelle scuole.",items:[
  {t:"Bosco delle Crocelle riqualificato",d:"Piantati oltre 220 nuovi lecci nel Parco naturale delle Crocelle, nell'ambito del progetto di riqualificazione del bosco.",f:"220 lecci",s:"ok",st:"Realizzato",y:"2021"},
- {t:"Palma nel piano nazionale di riforestazione",d:"Palma Campania è tra i 14 comuni della Città Metropolitana di Napoli scelti per la forestazione urbana finanziata dal PNRR.",s:"ok",st:"Realizzato"},
+ {t:"Palma nel piano nazionale di riforestazione",p:"riforestazione",d:"Palma Campania è tra i 14 comuni della Città Metropolitana di Napoli scelti per la forestazione urbana finanziata dal PNRR.",s:"ok",st:"Realizzato"},
  {t:"Discarica abusiva scoperta e sequestrata",d:"La Polizia Municipale ha trovato una discarica nel seminterrato di un condominio: area sotto sequestro e segnalazione alla Procura di Nola.",s:"ok",st:"Fatto",y:"2025"},
- {t:"Controlli contro gli sversamenti",d:"Siti di sversamento scoperti e bonificati; in un caso i responsabili individuati in 48 ore, con denunce, multe e rimozione a loro spese.",f:"48 ore",s:"ok",st:"Attivo"},
+ {t:"Controlli contro gli sversamenti",p:"sversamenti",d:"Siti di sversamento scoperti e bonificati; in un caso i responsabili individuati in 48 ore, con denunce, multe e rimozione a loro spese.",f:"48 ore",s:"ok",st:"Attivo"},
  {t:"20 auto rubate recuperate",d:"Veicoli tagliati e ridotti a rottami recuperati dalla Polizia Municipale, evitando un danno ambientale.",f:"20 veicoli",s:"ok",st:"Fatto"},
  {t:"Telecamere contro l'abbandono",d:"Videosorveglianza su tutto il territorio, deterrente contro chi abbandona i rifiuti.",s:"ok",st:"Realizzato",y:"2021"},
  {t:"Bonifica dell'area montana",d:"Richiesta formale di acquisire l'area degradata di via Aiello Monte Fuori per bonificarla e tutelarla.",s:"p",st:"In corso",y:"2025"},
@@ -426,33 +429,33 @@ const CAT=[
  {t:"Riconoscimento Plastic Free",d:"Il Comune ha ricevuto il riconoscimento Plastic Free per l'impegno contro l'inquinamento da plastica.",s:"ok",st:"Ottenuto"}
 ]},
 {id:"sicurezza",ico:"SI",t:"Sicurezza e immigrazione",d:"Controlli della Polizia Municipale sul territorio, contrasto al sovraffollamento abitativo e videosorveglianza.",items:[
- {t:"Lotta al sovraffollamento abitativo",d:"Controlli nelle abitazioni saliti a tre a settimana, con Polizia Municipale, ufficio tecnico e manutentori: quasi 500 letti in eccesso sequestrati in un anno.",f:"~500 letti",s:"ok",st:"Attivo"},
- {t:"Sequestro delle bombole di gas",d:"Durante i controlli vengono verificati bombole di gas e impianti elettrici per prevenire incendi.",s:"ok",st:"Attivo"},
- {t:"Immigrazione sotto controllo",d:"Nel 2018 l'amministrazione ha trovato 4.200 residenti stranieri registrati: oggi, con decine di provvedimenti, il fenomeno è stabilizzato e costantemente controllato.",f:"dal 2018",s:"ok",st:"Risultato"},
+ {t:"Lotta al sovraffollamento abitativo",p:"sovraffollamento",d:"Controlli nelle abitazioni saliti a tre a settimana, con Polizia Municipale, ufficio tecnico e manutentori: quasi 500 letti in eccesso sequestrati in un anno.",f:"~500 letti",s:"ok",st:"Attivo"},
+ {t:"Sequestro delle bombole di gas",p:"bombole",d:"Durante i controlli vengono verificati bombole di gas e impianti elettrici per prevenire incendi.",s:"ok",st:"Attivo"},
+ {t:"Immigrazione sotto controllo",p:"controlli",d:"Nel 2018 l'amministrazione ha trovato 4.200 residenti stranieri registrati: oggi, con decine di provvedimenti, il fenomeno è stabilizzato e costantemente controllato.",f:"dal 2018",s:"ok",st:"Risultato"},
  {t:"Agenti liberi di controllare il territorio",d:"Affidata ad altri la gestione della sosta, la Polizia Municipale si dedica a sicurezza e ambiente.",f:"400+ abbonamenti",s:"ok",st:"Attivo"},
- {t:"Veicoli rubati restituiti",d:"Operazioni quotidiane della Polizia Locale, anche insieme ai Carabinieri di Nola.",s:"ok",st:"Attivo"},
+ {t:"Veicoli rubati restituiti",p:"veicoli",d:"Operazioni quotidiane della Polizia Locale, anche insieme ai Carabinieri di Nola.",s:"ok",st:"Attivo"},
  {t:"Videosorveglianza su tutto il territorio",d:"Nuovo impianto di telecamere per la sicurezza dei cittadini.",s:"ok",st:"Realizzato",y:"2021"},
  {t:"Piano sicurezza urbana 2027",d:"Intervento sulla sicurezza urbana in programmazione per il 2027.",s:"p",st:"In arrivo",y:"2027"}
 ]},
 {id:"salute",ico:"SA",t:"Salute",d:"Il nuovo Ospedale di Comunità e i servizi sanitari offerti ai cittadini.",items:[
- {t:"Ospedale di Comunità",d:"In via Ugo Di Fazio sta nascendo il nuovo presidio ospedaliero: dopo decenni Palma avrà di nuovo un ospedale.",s:"p",st:"Lavori in corso"},
- {t:"Cure termali con il SSN",d:"Fanghi, cure inalatorie e altre terapie in convenzione per i cittadini.",s:"ok",st:"Ogni anno"},
- {t:"Case sicure e salubri",d:"I controlli nelle abitazioni verificano anche le condizioni igienico-sanitarie, con sanzioni a proprietari e affittuari.",s:"ok",st:"Attivo"},
+ {t:"Ospedale di Comunità",p:"ospedale",d:"In via Ugo Di Fazio sta nascendo il nuovo presidio ospedaliero: dopo decenni Palma avrà di nuovo un ospedale.",s:"p",st:"Lavori in corso"},
+ {t:"Cure termali con il SSN",p:"terme",d:"Fanghi, cure inalatorie e altre terapie in convenzione per i cittadini.",s:"ok",st:"Ogni anno"},
+ {t:"Case sicure e salubri",p:"casesalubri",d:"I controlli nelle abitazioni verificano anche le condizioni igienico-sanitarie, con sanzioni a proprietari e affittuari.",s:"ok",st:"Attivo"},
  {t:"[Altri interventi per la salute]",d:"Da completare (es. screening, ambulatori, defibrillatori).",s:"p",st:"Da inserire",ph:1}
 ]},
 {id:"cultura",ico:"CU",t:"Cultura",d:"Carnevale, museo cittadino, arte pubblica e nuovi spazi per gli spettacoli.",items:[
- {t:"MUSEPA, il museo della città",d:"Il Museo delle Arti Visive e della Memoria Storica nel Palazzo Municipale: oltre 300 opere in sette aree, dalla storia al Carnevale delle Quadriglie.",f:"300+ opere",s:"ok",st:"Inaugurato",y:"2025"},
- {t:"Carnevale di Palma Campania",d:"Il Comune ha aumentato in modo sostanziale il proprio investimento nella kermesse delle Quadriglie e ha intercettato finanziamenti come mai era successo prima.",s:"ok",st:"Ogni anno"},
+ {t:"MUSEPA, il museo della città",p:"musepa",d:"Il Museo delle Arti Visive e della Memoria Storica nel Palazzo Municipale: oltre 300 opere in sette aree, dalla storia al Carnevale delle Quadriglie.",f:"300+ opere",s:"ok",st:"Inaugurato",y:"2025"},
+ {t:"Carnevale di Palma Campania",p:"carnevale",d:"Il Comune ha aumentato in modo sostanziale il proprio investimento nella kermesse delle Quadriglie e ha intercettato finanziamenti come mai era successo prima.",s:"ok",st:"Ogni anno"},
  {t:"Museo del Carnevale di Palma Campania",d:"Uno spazio dedicato alla storia del Carnevale e delle Quadriglie, la tradizione più importante della città.",s:"ok",st:"Realizzato"},
- {t:"La prima Canzone d'Occasione in piazza",d:"Per la prima volta la Canzone d'Occasione si è svolta in piazza, con le Quadriglie e la Fondazione Carnevale.",s:"ok",st:"Realizzato"},
+ {t:"La prima Canzone d'Occasione in piazza",p:"canzone",d:"Per la prima volta la Canzone d'Occasione si è svolta in piazza, con le Quadriglie e la Fondazione Carnevale.",s:"ok",st:"Realizzato"},
  {t:"Festa delle Quadriglie",d:"La festa delle Quadriglie, con la partecipazione di tutta la città.",s:"ok",st:"Realizzato"},
- {t:"Arte per i vincitori del palio",d:"Svelato il quadro dell'artista Prisco De Vivo dedicato alla Quadriglia vincitrice, con il MUSEPA.",s:"ok",st:"Realizzato"},
- {t:"Voluminosa, l'arte in strada",d:"Cinque sculture di street artist italiani lungo le strade, con fondi della Città Metropolitana.",f:"5 opere",s:"ok",st:"Realizzato",y:"2021"},
+ {t:"Arte per i vincitori del palio",p:"palio",d:"Svelato il quadro dell'artista Prisco De Vivo dedicato alla Quadriglia vincitrice, con il MUSEPA.",s:"ok",st:"Realizzato"},
+ {t:"Voluminosa, l'arte in strada",p:"voluminosa",d:"Cinque sculture di street artist italiani lungo le strade, con fondi della Città Metropolitana.",f:"5 opere",s:"ok",st:"Realizzato",y:"2021"},
  {t:"Palma e il Vittoriale degli Italiani",d:"Partnership con la Fondazione Il Vittoriale e un busto di D'Annunzio donato dalla città.",s:"ok",st:"Realizzato",y:"2021"},
- {t:"Il Cineteatro comunale",d:"Programmazione cinematografica in città, con film in prima visione.",s:"ok",st:"Attivo"},
- {t:"Arena all'aperto a Castello",d:"Uno spazio da 400 posti per spettacoli all'aperto nel borgo di Castello.",f:"400 posti",s:"p",st:"Lavori partiti"},
+ {t:"Il Cineteatro comunale",p:"cinema",d:"Programmazione cinematografica in città, con film in prima visione.",s:"ok",st:"Attivo"},
+ {t:"Arena all'aperto a Castello",p:"arena",d:"Uno spazio da 400 posti per spettacoli all'aperto nel borgo di Castello.",f:"400 posti",s:"p",st:"Lavori partiti"},
  {t:"Un teatro da 600 posti",d:"Lo storico Palazzo dei Pretini diventerà il nuovo teatro comunale nel cuore di Palma.",f:"600 posti",s:"p",st:"Progetto",y:"2026"},
- {t:"Palazzo Aragonese illuminato",d:"Nuova illuminazione natalizia per il palazzo storico.",s:"ok",st:"Realizzato"}
+ {t:"Palazzo Aragonese illuminato",p:"aragonese",d:"Nuova illuminazione natalizia per il palazzo storico.",s:"ok",st:"Realizzato"}
 ]}
 ];
 const IC={
@@ -470,7 +473,7 @@ const ctab=document.getElementById('ctab'),cpanel=document.getElementById('cpane
 function showCat(id){
  const c=CAT.find(x=>x.id===id)||CAT[0];
  [...ctab.children].forEach(b=>b.classList.toggle('on',b.dataset.id===c.id));
- cpanel.innerHTML=`<div class="ph1"><div><h3>${c.t}</h3><p>${c.d}</p></div></div><div class="cgrid">${c.items.map(i=>`<button class="tile${i.ph?' ph':''}" type="button"><div class="tt"><span class="ti">${svg(c.id)}</span><span class="sd ${i.s==='p'?'wip':'ok'}"><i></i>${i.st}${i.y?' · '+i.y:''}</span></div><h4>${i.t}</h4>${i.f?`<span class="fg">${i.f}</span>`:''}<span class="dd">${i.d}</span><span class="more">Dettagli +</span></button>`).join('')}</div>`;
+ cpanel.innerHTML=`<div class="ph1"><div><h3>${c.t}</h3><p>${c.d}</p></div></div><div class="cgrid">${c.items.map(i=>`<button class="tile${i.ph?' ph':''}" type="button"><div class="tt"><span class="ti">${svg(c.id)}</span><span class="sd ${i.s==='p'?'wip':'ok'}"><i></i>${i.st}${i.y?' · '+i.y:''}</span></div><h4>${i.t}</h4>${i.f?`<span class="fg">${i.f}</span>`:''}<span class="dd">${i.p?`<img class="tp" src="https://paradisoadv.github.io/nello-donnarumma/foto-${i.p}.jpg" loading="lazy" alt="">`:''}${i.d}</span><span class="more">${i.p?'Foto e dettagli +':'Dettagli +'}</span></button>`).join('')}</div>`;
  cpanel.querySelectorAll('.tile').forEach(t=>t.addEventListener('click',()=>t.classList.toggle('open')));
 }
 CAT.forEach(c=>{const n=c.items.filter(i=>!i.ph).length;ctab.insertAdjacentHTML('beforeend',`<button type="button" role="tab" data-id="${c.id}"><span class="ci">${svg(c.id)}</span><b>${c.t}</b><small>${n} interventi</small></button>`)});
